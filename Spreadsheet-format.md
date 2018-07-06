@@ -1,0 +1,281 @@
+- The first row is the header row and contains column names.
+- All other rows each represent a run and must specify a category and a value. Additional run metadata can be optionally specified.
+- Rows that are missing a category or value are ignored.
+
+## Columns
+
+### Category
+
+- **At least one category column is required.**
+- Multiple columns are allowed and are used to specify subcategories.
+- Column name must begin with any of the following:
+  - Category
+  - Chart
+  - Game
+  - Segment
+  - Split
+- Subcategories can also be specified using " / " (space, slash, space) as a separator within a single column.
+
+A category serves two purposes:
+
+1.  A category can have runs. In this case, it acts like a traditional speedrun category (in general, a ruleset).
+2.  A category can have subcategories. In this case, a category functions like a folder or group. You can organize runs and categories in any arbitrary way.
+
+<details>
+<summary>Example: basic list</summary>
+
+| Category                            | Time  |
+| ----------------------------------- | ----- |
+| Super Mario Bros. - Any%            | 4:56  |
+| Super Mario Bros. - Any% (warpless) | 20:00 |
+
+</details>
+
+<details>
+<summary>Example: group by game</summary>
+
+| Game              | Category        | Time  |
+| ----------------- | --------------- | ----- |
+| Super Mario Bros. | Any%            | 4:56  |
+| Super Mario Bros. | Any% (warpless) | 20:00 |
+
+</details>
+
+<details>
+<summary>Example: arbitrary hierarchy</summary>
+
+| Game              | Category                               | Time  |
+| ----------------- | -------------------------------------- | ----- |
+| Super Mario Bros. | Individual levels / 1-1                | 370   |
+| Super Mario Bros. | Speedruns / Any%                       | 4:56  |
+| Super Mario Bros. | Speedruns / Any% (warpless)            | 20:00 |
+| Super Mario Bros. | Speedruns / Misc. / Minus world ending | 3:00  |
+
+</details>
+
+### Value
+
+- **At least one value column is required.**
+- Multiple columns are allowed.
+- Column name must begin with any of the following:
+  - GT
+  - Game time
+  - IGT
+  - In-game time
+  - JRTA
+  - Points
+  - Real time
+  - RT
+  - Score
+  - TA
+  - Time
+  - Value
+- Numbers, times (durations), and strings are accepted as values.
+  - Values are not reformatted (e.g., `1000` to `1,000`) automatically. What you see in the CSV is what gets displayed.
+- Number format:
+  - `1234`
+  - `1.2345` (decimals are allowed)
+  - `.123` (leading zero is optional)
+  - `+1234` or `-1234` (signs are allowed)
+  - `1,234,567` or `0.123,456` (commas are ignored)
+  - `x 1234` or `1234 cm` (prefixes and suffixes are ignored)
+- Time format:
+  - `1:23` (minutes, seconds)
+  - `1:23:45` (hours, minutes, seconds)
+  - `120:90` (more than 59 minutes/seconds are allowed)
+  - `1:2:3` (leading zeroes are optional)
+  - `1:23:45.678` (decimals are allowed)
+  - `+1:23` or `-1:23` (signs are allowed)
+  - `RTA 1:23` or `1:23 RTA` (prefixes and suffixes are ignored)
+
+Specifies a run's value which can either be a number (e.g., score), a time (e.g., speedrun), or any arbitrary string. Numbers and times are used to draw charts displaying the value over time and are also used by the sum feature.
+
+A run can have multiple values. For example, a speedrun could have multiple timing methods (real time and game time) and you might want to show both. See the Primary column for more information.
+
+<details>
+<summary>Example: single value column</summary>
+
+| Game              | Category      | Score/Time |
+| ----------------- | ------------- | ---------- |
+| Super Mario Bros. | Any%          | 4:56       |
+| Super Mario Bros. | High score    | 2,000,000  |
+| Some Game         | Rank          | SSS        |
+| Some Game         | Best distance | 50 m       |
+
+</details>
+
+<details>
+<summary>Example: multiple time columns</summary>
+
+| Game        | Category | RTA   | IGT   |
+| ----------- | -------- | ----- | ----- |
+| Mega Man 8  | Any%     | 55:00 |       |
+| Mega Man 9  | Any%     | 35:00 | 24:00 |
+| Mega Man X5 | Any%     |       | 30:00 |
+
+</details>
+
+### Primary
+
+- Optional run metadata.
+- Value must be either empty or the name of a value column in the spreadsheet.
+
+Indicates which value is the "primary" or canonical value of a run. The primary value is the value that is shown most prominently and is linked when a link is provided. This column specifies which value should be the primary value for a run.
+
+If the value of this column is empty or if this column does not exist, then the primary value for a run will be the first (leftmost), non-empty value by default.
+
+<details>
+<summary>Example</summary>
+
+| Game        | Category | RTA     | IGT   | Primary |
+| ----------- | -------- | ------- | ----- | ------- |
+| Mega Man 8  | Any%     | 55:00   |       |         |
+| Mega Man 9  | Any%     | 35:00   | 24:00 |         |
+| Mega Man X5 | Any%     | 1:00:00 | 30:00 | IGT     |
+
+</details>
+
+### Badge
+
+- Optional run metadata.
+- Column name can be anything and it must contain one of the following tags to indicate that it is a badge column:
+  - `#badge` (default grey colour)
+  - `#badge:blue`
+  - `#badge:green`
+  - `#badge:red`
+  - `#badge:yellow`
+  - `#badge:teal`
+  - `#badge:white`
+  - `#badge:black`
+- True, false, and strings are accepted as values.
+- Boolean value format (case-insensitive):
+  - True: `t`, `true`, `y`, `yes`
+  - False: `f`, `false`, `n`, `no`, or an empty string
+- Multiple columns are allowed.
+
+Allows you to add arbitrary tags to a run, displayed as coloured badges.
+
+- If the value is true, then the badge is displayed with the column name as its contents.
+- If the value is false, then the badge is not displayed.
+- If the value is any other string, then the badge will be displayed with the string.
+
+<details>
+<summary>Example</summary>
+
+| Game               | Category                 | Time    | Deaths #badge:red | Blue balls #badge:blue |
+| ------------------ | ------------------------ | ------- | ----------------- | ---------------------- |
+| Super Mario Bros.  | Any% (warpless)          | 20:00   | TRUE              |                        |
+| A Link to the Past | Any% (no major glitches) | 1:30:00 |                   | 5                      |
+
+</details>
+
+### Platform
+
+- Optional run metadata.
+- Column name can be any of the following:
+  - Console
+  - Platform
+  - System
+
+Specifies the platform that a run was performed on.
+
+### Version
+
+- Optional run metadata.
+
+Specifies the version of the game that was used for a run.
+
+### Emulator
+
+- Optional run metadata.
+
+Specifies the emulator that was used for a run.
+
+### Date
+
+- Optional run metadata.
+- Format:
+  - `1987` (year only)
+  - `1987-12` (year and month)
+  - `1987-12-17` (year, month, day)
+  - `2018-1-2` (leading zeroes are optional)
+  - `2018/01/02` (slashes accepted as a separator)
+
+Specifies the date that a run was performed on.
+
+Month and day are optional so that runs without a known exact date can roughly be placed on a timeline. January and 1 will be the assumed month and day if not specified.
+
+### Comment
+
+- Optional run metadata.
+- Column name can be any of the following:
+  - Comment
+  - Comments
+  - Note
+  - Notes
+- Markdown and HTML are accepted.
+
+Anything you want to write about a run.
+
+### Link
+
+- Optional run metadata.
+- Must be a URL starting with `http://` or `https://`.
+
+Most likely a video link, but you can link a run to any URL.
+
+If specified, the "primary" value of the run will be linked. See the Value and Primary columns for more information.
+
+### Sum
+
+- Optional run metadata.
+- Value is a comma-separated list of named sums that the run will be added to.
+
+When viewing a table of categories, a sum of values can be displayed in the footer of the table. Multiple sums can also be displayed. This column specifies which sums a run will contribute to.
+
+For example, this could be used to display a list of best splits with a sum of best at the bottom. If a category has multiple routes, multiple sums could be used to display the sum of best for each route.
+
+<details>
+<summary>Example: sum of best</summary>
+
+| Split   | Time | Sum   |
+| ------- | ---- | ----- |
+| Stage 1 | 2:00 | Total |
+| Stage 2 | 2:30 | Total |
+| Stage 3 | 3:00 | Total |
+
+</details>
+
+<details>
+<summary>Example: multiple routes</summary>
+
+| Split                | Time | Sum        |
+| -------------------- | ---- | ---------- |
+| Stage 1              | 2:00 | Easy, Hard |
+| Stage 2 (easy route) | 2:30 | Easy       |
+| Stage 2 (hard route) | 1:30 | Hard       |
+| Stage 3              | 3:00 | Easy, Hard |
+
+</details>
+
+### Config
+
+- Optional configuration settings.
+- Values must be in `name=value` format.
+- Available settings:
+  - `title`: sets the top heading text and page title
+  - `categoriesTab`: sets the text of the Categories tab
+  - `yearsTab`: sets the text of the Years tab
+
+Configuration is specified in its own column and doesn't affect any runs beside it.
+
+<details>
+<summary>Example</summary>
+
+| Category | Time  | Config                  |
+| -------- | ----- | ----------------------- |
+| Any%     | 20:00 | title=My Personal Bests |
+|          |       | categoriesTab=My Games  |
+|          |       | yearsTab=Timeline       |
+
+</details>
