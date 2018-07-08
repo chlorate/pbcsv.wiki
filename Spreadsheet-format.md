@@ -202,8 +202,10 @@ Specifies the emulator that was used for a run.
 - Column name can be anything containing the word "Date".
 - Format:
   - `1987` (year only)
-  - `1987-12` (year and month)
+  - `1987-12` or `12-1987` (year and month)
   - `1987-12-17` (year, month, day)
+  - `12-17-1987` (month, day, year; assumed)
+  - `01-02-18` (month, day, 2-digit year; 20xx assumed)
   - `2018-1-2` (leading zeroes are optional)
   - `2018/01/02` (slashes accepted as a separator)
 
