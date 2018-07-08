@@ -8,11 +8,11 @@
 
 - **At least one category column is required.**
 - Multiple columns are allowed and are used to specify subcategories.
-- Column name must begin with any of the following:
-  - Category
+- Column name must be any of the following:
+  - Category (or shortened to "Cat")
   - Chart
   - Game
-  - Segment
+  - Segment (or shortened to "Seg")
   - Split
 - Subcategories can also be specified using " / " (space, slash, space) as a separator within a single column.
 
@@ -57,19 +57,20 @@ A category serves two purposes:
 
 - **At least one value column is required.**
 - Multiple columns are allowed.
-- Column name must begin with any of the following:
-  - GT
-  - Game time
-  - IGT
-  - In-game time
-  - JRTA
-  - Points
-  - Real time
-  - RT
-  - Score
-  - TA
-  - Time
-  - Value
+- Column name must either:
+  - Contain any of the following words:
+    - Points
+    - Score
+    - Time
+    - Value
+  - Or, be any of the following:
+    - GT
+    - IGT
+    - JRTA
+    - PB
+    - RT
+    - RTA
+    - TA
 - Numbers, times (durations), and strings are accepted as values.
   - Values are not reformatted (e.g., `1000` to `1,000`) automatically. What you see in the CSV is what gets displayed.
 - Number format:
@@ -172,28 +173,33 @@ Allows you to add arbitrary tags to a run, displayed as coloured badges.
 ### Platform
 
 - Optional run metadata.
-- Column name can be any of the following:
-  - Console
-  - Platform
-  - System
+- Column name must be any of the following:
+  - Console (or shortened to "Con")
+  - Platform (or shortened to "Plat")
+  - System (or shortened to "Sys")
 
 Specifies the platform that a run was performed on.
 
 ### Version
 
 - Optional run metadata.
+- Column name must be any of the following:
+  - Region (or shortened to "Reg")
+  - Version (or shortened to "Ver")
 
 Specifies the version of the game that was used for a run.
 
 ### Emulator
 
 - Optional run metadata.
+- Column name must be "Emulator" (or shortened to "Emu").
 
 Specifies the emulator that was used for a run.
 
 ### Date
 
 - Optional run metadata.
+- Column name can be anything containing the word "Date".
 - Format:
   - `1987` (year only)
   - `1987-12` (year and month)
@@ -208,10 +214,9 @@ Month and day are optional so that runs without a known exact date can roughly b
 ### Comment
 
 - Optional run metadata.
-- Column name can be any of the following:
-  - Comment
+- Column name must be any of the following (singular or plural):
+  - Details
   - Comments
-  - Note
   - Notes
 - Markdown and HTML are accepted.
 
@@ -220,6 +225,12 @@ Anything you want to write about a run.
 ### Link
 
 - Optional run metadata.
+- Column name must be any of the following:
+  - Image (or shortened to "Img")
+  - Link
+  - Proof
+  - Video (or shortened to "Vid")
+  - VOD
 - Must be a URL starting with `http://` or `https://`.
 
 Most likely a video link, but you can link a run to any URL.
