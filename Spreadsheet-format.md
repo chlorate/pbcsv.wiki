@@ -80,6 +80,7 @@ A category serves two purposes:
   - `+1234` or `-1234` (signs are allowed)
   - `1,234,567` or `0.123,456` (commas are ignored)
   - `x 1234` or `1234 cm` (prefixes and suffixes are ignored)
+  - `100000 "one hundred thousand"` (arbitrary string with a numeric value provided)
 - Time format:
   - `1:23` (minutes, seconds)
   - `1:23:45` (hours, minutes, seconds)
@@ -88,6 +89,9 @@ A category serves two purposes:
   - `1:23:45.678` (decimals are allowed)
   - `+1:23` or `-1:23` (signs are allowed)
   - `RTA 1:23` or `1:23 RTA` (prefixes and suffixes are ignored)
+  - `10:00:00 "ten hours"` (arbitrary string with a time provided)
+  - `0:57.9 "57.9"` (unambiguously specify a seconds-only time)
+  - `1:20:00 "1:20"` (unambiguously specify an HH:MM time)
 
 Specifies a run's value which can either be a number (e.g., score), a time (e.g., speedrun), or any arbitrary string. Numbers and times are used to draw charts displaying the value over time and are also used by the sum feature.
 
