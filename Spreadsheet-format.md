@@ -237,6 +237,7 @@ Anything you want to write about a run.
   - Image (or shortened to "Img")
   - Link
   - Proof
+  - URL
   - Video (or shortened to "Vid")
   - VOD
 - Must be a URL starting with `http://` or `https://`.
