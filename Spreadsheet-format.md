@@ -97,7 +97,14 @@ A category serves two purposes:
 
 Specifies a run's value which can either be a number (e.g., score), a time (e.g., speedrun), or any arbitrary string. Numbers and times are used to draw charts displaying the value over time and are also used by the sum feature.
 
-A run can have multiple values. For example, a speedrun could have multiple timing methods (real time and game time) and you might want to show both. See the Primary column for more information.
+A run can have multiple values. One value is considered the "main" value of a run and the others are alternative values. The main value is shown more prominently than the others in a couple ways:
+
+1. Tables will show all values, but only the main value will be a link if a run has a link.
+2. Run details will show the main value first and more prominently than other values.
+
+For example, speedruns often have multiple timing methods (such as real time and game time) and you can choose to list any of them in your spreadsheet. Usually one timing method is preferred over the others when comparing runs and you can mark that one as the main value of the run.
+
+The main value is the first (leftmost), non-empty value in the spreadsheet by default. You can manually specify which column contains the main value using the Main column.
 
 <details>
 <summary>Example: single value column</summary>
@@ -122,23 +129,21 @@ A run can have multiple values. For example, a speedrun could have multiple timi
 
 </details>
 
-### Primary
+### Main
 
 - Optional run metadata.
 - Value must be either empty or the name of a value column in the spreadsheet.
 
-Indicates which value is the "primary" or canonical value of a run. The primary value is the value that is shown most prominently and is linked when a link is provided. This column specifies which value should be the primary value for a run.
-
-If the value of this column is empty or if this column does not exist, then the primary value for a run will be the first (leftmost), non-empty value by default.
+Specifies which value column contains the main value of a run. See the Value column for more information.
 
 <details>
 <summary>Example</summary>
 
-| Game        | Category | RTA     | IGT   | Primary |
-| ----------- | -------- | ------- | ----- | ------- |
-| Mega Man 8  | Any%     | 55:00   |       |         |
-| Mega Man 9  | Any%     | 35:00   | 24:00 |         |
-| Mega Man X5 | Any%     | 1:00:00 | 30:00 | IGT     |
+| Game        | Category | RTA     | IGT   | Main |
+| ----------- | -------- | ------- | ----- | ---- |
+| Mega Man 8  | Any%     | 55:00   |       |      |
+| Mega Man 9  | Any%     | 35:00   | 24:00 |      |
+| Mega Man X5 | Any%     | 1:00:00 | 30:00 | IGT  |
 
 </details>
 
